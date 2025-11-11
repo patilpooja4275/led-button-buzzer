@@ -1,0 +1,74 @@
+#include<P18F4520.h>
+
+#pragma config OSC = HS // High-speed oscillator
+
+#pragma config WDT = OFF // Watchdog Timer disabled
+
+#pragma config LVP = OFF // Low-voltage Programming disabled
+
+#pragma config PBADEN = OFF
+
+void msdelay();
+
+#define led PORTDbits.RD3
+
+#define buzzer PORTAbits.RA3
+
+#define sw PORTBbits.RBO
+
+void main()
+
+{
+
+TRISDbits.RD3=0;
+
+TRISAbits. RA3=0;
+
+TRISBbits. RB0=1;
+
+while(1)
+
+{
+
+if(sw==0)
+
+{
+
+led=0;
+
+buzzer=1;
+
+//msdelay();
+
+}
+
+else
+
+{
+
+led=1;
+
+buzzer=0;
+
+//msdelay();
+
+}
+
+}
+}
+
+void msdelay()
+
+{
+
+unsigned int i,j;
+
+for(i=0;i<20;i++)
+
+{
+
+for (j=0;j<5000;j++);
+
+}
+
+}
